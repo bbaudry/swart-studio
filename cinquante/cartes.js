@@ -88,8 +88,9 @@ function draw() {
     // drawcards(drawcard_nucleus)"cartes-hashes.svg"
     // drawcards(drawcard_vera)
     // drawcards(drawcard_vasarely)
+    drawcards(drawcard_map)
     // draw2colors(drawcard_curves)
-    draw2colors(drawcard_chiharu)
+    // draw2colors(drawcard_chiharu)
     //drawback()
     // noLoop()
 }
@@ -131,6 +132,8 @@ function drawback() {
  */
 async function drawcards(cardfunction) {
     noFill()
+    if(frameCount==2){
+    noLoop()}
     for (let i = 0; i < resx; i++) {
         for (let j = 0; j < resy; j++) {
             const x = leftmargin + i * cellside
@@ -144,7 +147,6 @@ async function drawcards(cardfunction) {
             text(h.toUpperCase(), x + 9, y + cellside - 11)
         }
     }
-    noLoop()
 }
 
 let empreintes = []
@@ -201,6 +203,28 @@ async function drawhashes() {
     }
 }
 
+
+/**
+ * remix trottoir003, in single line. draws a spiral instead of nested independent shapes
+ * spirals are cool and single line is nice for the pen
+ * @returns set of random numbers generated for the piece
+ */
+
+function drawcard_map() {
+    var apx1, apy1, apx2, apy2, cpx1, cpy1, cpx2, cpy2, x1, y1, x2, y2, x3, y3, x4, y4, amp, xpos1, xpos2, ypos1, ypos2, tours
+    let pad = cellside * 0.09
+    let arete = cellside - 2 * pad
+    let empreinte = []
+    xoff = random(100.0); empreinte.push(xoff)
+    let yoff = random(100.0); empreinte.push(yoff)
+    let yinc = 1
+    push()
+    translate(pad, pad)
+    stroke(0,100,100)
+    ellipse(0,0,7,7)
+    pop()
+    return empreinte
+}
 
 
 /**
