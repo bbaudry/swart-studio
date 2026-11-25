@@ -211,9 +211,12 @@ async function drawhashes() {
  */
 
 function drawcard_map() {
-    var apx1, apy1, apx2, apy2, cpx1, cpy1, cpx2, cpy2, x1, y1, x2, y2, x3, y3, x4, y4, amp, xpos1, xpos2, ypos1, ypos2, tours
+    var cx,cy,diam
     let pad = cellside * 0.09
     let arete = cellside - 2 * pad
+    cx=arete*0.5
+    cy=arete*0.5
+    diam=arete*0.9
     let empreinte = []
     xoff = random(100.0); empreinte.push(xoff)
     let yoff = random(100.0); empreinte.push(yoff)
@@ -221,7 +224,7 @@ function drawcard_map() {
     push()
     translate(pad, pad)
     stroke(0,100,100)
-    ellipse(0,0,7,7)
+    ellipse(cx,cy,diam,diam)
     pop()
     return empreinte
 }
