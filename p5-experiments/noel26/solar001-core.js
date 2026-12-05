@@ -5,8 +5,8 @@ function solar(){
     push()
     translate(leftmargin,topmargin)
     //rect(0,0,actualwidth,actualheight)
-    resx=10
-    resy=10
+    resx=12
+    resy=12
     stepx=Math.floor(actualwidth/resx)
     stepy=Math.floor(actualheight/resy)
     cx=Math.floor(resx*0.5*stepx)
@@ -42,23 +42,25 @@ function initgrid(){
             grid.push(c)
         }
     }
-    let offset=21
+    let offset=42
     for(let i=0;i<resx;i++){
+        let freex=random(-offset,offset)
         for(let j=0;j<resy;j++){
             console.log("i: "+i+", j: "+j)
             let c = grid[i*resy+j]
+            let freey=random(-offset,offset)
             if(i!=0){c.upleft.x=grid[(i-1)*resy+j].upright.x}
-            if(i!=0&&j!=0){c.upleft.y=grid[(i-1)*resy+j].downleft.y}
+            if(j!=0){c.upleft.y=grid[i*resy+(j-1)].downleft.y}
 
-            if(i!=resx){c.upright.x+=random(-offset,offset)}
-            if(i!=0&&j!=0){c.upright.y=grid[(i-1)*resy+j].downright.y}
+            if(i!=resx-1){c.upright.x+=freex}
+            if(j!=0){c.upright.y=grid[i*resy+(j-1)].downright.y}
 
 
-            // if(i!=resx){c.downright.x+=random(-offset,offset)}
-            // if(i!=0&&j!=0){c.downright.y+=random(-offset,offset)}
+            if(i!=resx-1){c.downright.x+=freex}
+            if(j!=resy-1){c.downright.y+=freey}
 
-            // if(i!=0){c.downleft.x=grid[(i-1)*resy+j].downright.x}
-            // if(i!=0&&j!=resy){c.downleft.y+=random(-offset,offset)}
+            if(i!=0){c.downleft.x=grid[(i-1)*resy+j].downright.x}
+            if(j!=resy-1){c.downleft.y+=freey}
 
         }
     }
