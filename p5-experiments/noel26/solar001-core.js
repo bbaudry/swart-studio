@@ -6,12 +6,12 @@ function solar() {
     translate(leftmargin, topmargin)
     //rect(0,0,actualwidth,actualheight)
     resx = 21
-    resy = 12
+    resy = 11
     stepx = Math.floor(actualwidth / resx)
     stepy = Math.floor(actualheight / resy)
     cx = Math.floor(resx * 0.5 * stepx)
     cy = Math.floor(resy * 0.5 * stepy)
-    diam = Math.floor(actualwidth * 0.8)
+    diam = Math.floor(actualwidth * 0.9)
     //ellipse(cx, cy, 7, 7)
     //ellipse(cx, cy, diam, diam)
     init_misaligned_grid()
@@ -67,7 +67,10 @@ function init_misaligned_grid() {
 
 
 function draw_misaligned_grid() {
-    let x1, y1, x2, y2, x3, y3, x4, y4, ox, oy, dx, dy, density, centerx, centery
+    let x1, y1, x2, y2, x3, y3, x4, y4, ox, oy, dx, dy, density, centerx, centery, angle
+    let xoff=0
+    let xinc=0.001
+    angle = 11
     for (let ind in grid) {
         x1 = grid[ind].upleft.x
         y1 = grid[ind].upleft.y
@@ -77,11 +80,10 @@ function draw_misaligned_grid() {
         y3 = grid[ind].downright.y
         x4 = grid[ind].downleft.x
         y4 = grid[ind].downleft.y
-        //quad(x1,y1,x2,y2,x3,y3,x4,y4)
         centerx = x1 + (x2 - x1) * 0.5
         centery = y3
-        dist(centerx, centery, cx, cy) < diam * 0.5 ? density = 0.03 : density = 0.06
-        density=0.05
+        dist(centerx, centery, cx, cy) < diam * 0.5 ? density = 0.03 : density = 0.05
+        density = 0.04
         for (let t = 0; t < 1; t += density) {
             ox = x1//lerp(x1,x4,t)
             oy = lerp(y1, y4, t)
@@ -89,16 +91,38 @@ function draw_misaligned_grid() {
             dy = lerp(y2, y3, t)
             if (dist(centerx, centery, cx, cy) < diam * 0.5) {
                 push()
-                translate(centerx,centery)
-                rotate(11)
-                line(-(x2-x1)*0.5, 0, (x2-x1)*0.5, 0)
+                translate(centerx, centery)
+                if (centerx < cx) {
+                    centery < cy ? rotate(-angle) : rotate(180 + angle)
+                    angle += noise(xoff);xoff+=xinc//0.02
+                }
+                else {
+                    centery < cy ? rotate(angle) : rotate(180 - angle)
+                    angle -= noise(xoff);xoff+=xinc//0.02
+                }
+                line(-(x2 - x1) * 0.5, 0, (x2 - x1) * 0.5, 0)
                 pop()
             }
             else {
-                line(ox, oy, dx, dy)
+                if (random() < 0.9) {
+                    let a = acos((Math.abs(centerx - cx)) / dist(centerx, centery, cx, cy));
+                    centerx < cx ? a = 180 - a : a = a
+                    centery < cy ? a = 360 - a : a = a
+                    let b=map(a,0,360,40,50)
+                    let ryoji = dist(centerx, centery, cx, cy) *0.9//* random(0.21, 0.42)
+                    let vera = cx + ryoji * cos(a)
+                    let molnar = cy + ryoji * sin(a)
+                    //line(centerx,centery,vera,molnar)
+
+                    // push()
+                    // translate(centerx,centery)
+                    // rotate(b)
+                    // line(-(x2 - x1) * 0.5, 0, (x2 - x1) * 0.5, 0)
+                    // pop()
+                }
             }
             centery = oy
-            //dist(centerx, centery, cx, cy) < diam * 0.5 ? density = 0.03 : density = 0.06
+            //dist(centerx, centery, cx, cy) < diam * 0.5 ? density = 0.03 : density = 0.05
         }
     }
 }
