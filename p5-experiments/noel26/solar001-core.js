@@ -67,6 +67,8 @@ function initgrid() {
 function initgrid2() {
     let offset = stepx*1.2
     let freex, freey, x1, y1, x2,y2,x3,y3,x4,y4,pt1, pt2, pt3, pt4
+    let xoff=0.0
+    let xinc=0.1
     for (let i = 0; i < resx; i++) {
         freex = random(-offset,offset)
         for (let j = 0; j < resy; j++) {
