@@ -95,7 +95,7 @@ function draw() {
     // noLoop()
 }
 
-function drawgrid() {
+function draw_misaligned_grid() {
     let x, y
     noFill()
     for (let i = 0; i < resx; i++) {
