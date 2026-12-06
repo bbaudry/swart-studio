@@ -14,7 +14,7 @@ function solar() {
     let d = Math.floor(actualwidth * 0.8)
     ellipse(cx, cy, 7, 7)
     ellipse(cx, cy, d, d)
-    initgrid2()
+    initgrid()
     viewgrid()
     pop()
 }
@@ -32,43 +32,8 @@ class Case {
 }
 
 function initgrid() {
-    for (let i = 0; i < resx; i++) {
-        for (let j = 0; j < resy; j++) {
-            let pt1 = createVector(i * stepx, j * stepy)
-            let pt2 = createVector((i + 1) * stepx, j * stepy)
-            let pt3 = createVector((i + 1) * stepx, (j + 1) * stepy)
-            let pt4 = createVector(i * stepx, (j + 1) * stepy)
-            let c = new Case(pt1, pt2, pt3, pt4)
-            grid.push(c)
-        }
-    }
-    let offset = 42
-    for (let i = 0; i < resx; i++) {
-        let freex = random(-offset, offset)
-        for (let j = 0; j < resy; j++) {
-            let c = grid[i * resy + j]
-            let freey = random(-offset, offset)
-            if (i != 0) { c.upleft.x = grid[(i - 1) * resy + j].upright.x }
-            if (j != 0) { c.upleft.y = grid[i * resy + (j - 1)].downleft.y }
-
-            if (i != resx - 1) { c.upright.x += freex }
-            if (j != 0) { c.upright.y = grid[i * resy + (j - 1)].downright.y }
-
-
-            if (i != resx - 1) { c.downright.x += freex }
-            if (j != resy - 1) { c.downright.y += freey }
-
-            if (i != 0) { c.downleft.x = grid[(i - 1) * resy + j].downright.x }
-            if (j != resy - 1) { c.downleft.y += freey }
-
-        }
-    }
-}
-function initgrid2() {
     let offset = stepx*1.2
     let freex, freey, x1, y1, x2,y2,x3,y3,x4,y4,pt1, pt2, pt3, pt4
-    let xoff=0.0
-    let xinc=0.1
     for (let i = 0; i < resx; i++) {
         freex = random(-offset,offset)
         for (let j = 0; j < resy; j++) {
