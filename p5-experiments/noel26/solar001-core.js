@@ -2,9 +2,10 @@ let cx, cy
 let resx, resy, diam, stepx, stepy
 
 function solar() {
+    stroke(0,100,100)
     push()
     translate(leftmargin, topmargin)
-    rect(0,0,actualwidth,actualheight)
+    //rect(0,0,actualwidth,actualheight)
     resx = 21
     resy = 13
     stepx = Math.floor(actualwidth / resx)
@@ -82,8 +83,7 @@ function draw_misaligned_grid() {
         y4 = grid[ind].downleft.y
         centerx = x1 + (x2 - x1) * 0.5
         centery = y3
-        dist(centerx, centery, cx, cy) < diam * 0.5 ? density = 0.03 : density = 0.05
-        density = 0.04
+        dist(centerx, centery, cx, cy) < diam * 0.5 ? density = 0.04 : density = 0.05
         for (let t = 0; t < 1; t += density) {
             ox = x1//lerp(x1,x4,t)
             oy = lerp(y1, y4, t)
@@ -104,7 +104,7 @@ function draw_misaligned_grid() {
                 pop()
             }
             else {
-                if (random() < 0.9) {
+                if (random() <0.7) {
                     let b = acos((Math.abs(centerx - cx)) / dist(centerx, centery, cx, cy));
                     let a=map(b,0,90,7,17)
                     centerx < cx ? a = 180 - a : a = a
@@ -123,7 +123,7 @@ function draw_misaligned_grid() {
                 }
             }
             centery = oy
-            dist(centerx, centery, cx, cy) < diam * 0.5 ? density = 0.03 : density = 0.07
+            dist(centerx, centery, cx, cy) < diam * 0.5 ? density = 0.04 : density = 0.05
         }
     }
 }
