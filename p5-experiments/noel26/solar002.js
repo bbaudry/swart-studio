@@ -52,15 +52,11 @@ function centerCanvas() {
 
 function draw() {
     background(0, 0, 100)
-    stroke(0,0,0,100)
-    let x=Math.floor(96*40/25.4)
-    let y=Math.floor(96*40/25.4)
-    let arete=Math.floor(96*200/25.4)
-    rect(x,y,arete,arete)
     noFill()
     stroke(0,0,0)
     solar()
-    textSize(13)
+    textFont(font)
+    textSize(11)
     let credits="ellipsis 2026.12 :: al.my.re"
     text(credits,rightmargin-textWidth(credits),bottommargin-11)
     noLoop()

@@ -90,8 +90,8 @@ function draw() {
     // drawcards(drawcard_vasarely)
     // drawcards(drawcard_map)
     // draw2colors(drawcard_curves)
-     draw2colors(drawcard_chiharu)
-    //drawback()
+    // draw2colors(drawcard_chiharu)
+    drawback()
     // noLoop()
 }
 
