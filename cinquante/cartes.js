@@ -88,9 +88,9 @@ function draw() {
     // drawcards(drawcard_nucleus)"cartes-hashes.svg"
     // drawcards(drawcard_vera)
     // drawcards(drawcard_vasarely)
-    drawcards(drawcard_map)
+    // drawcards(drawcard_map)
     // draw2colors(drawcard_curves)
-    // draw2colors(drawcard_chiharu)
+     draw2colors(drawcard_chiharu)
     //drawback()
     // noLoop()
 }
@@ -171,7 +171,6 @@ async function draw2colors(cardfunction) {
         }
         let filename=cardfunction.name+".svg"
         if (gensvg) { save(filename) }
-
     }
     if (frameCount == 2) {
         noLoop()
