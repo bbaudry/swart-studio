@@ -11,7 +11,7 @@ function solar() {
         updateunecase()
     }
     showgrid()
-    ellipse(cx,cy,rayon*2,rayon*2)
+//    ellipse(cx,cy,rayon*2,rayon*2)
 }
 
 function updateunecase(){
@@ -110,17 +110,35 @@ function showgrid(){
     let cell
     for(index in grid){
         cell=grid[index]
-        inCircle(cell)?fill(0,100,100):noFill()
-        quad(
-            cell.upleft.x,
-            cell.upleft.y,
-            cell.upright.x,
-            cell.upright.y,
-            cell.downright.x,
-            cell.downright.y,
-            cell.downleft.x,
-            cell.downleft.y,
-        )
+        // inCircle(cell)?fill(0,100,100):noFill()
+        inCircle(cell)?hachure(cell,2.8):hachure(cell,5.7)
+        // quad(
+        //     cell.upleft.x,
+        //     cell.upleft.y,
+        //     cell.upright.x,
+        //     cell.upright.y,
+        //     cell.downright.x,
+        //     cell.downright.y,
+        //     cell.downleft.x,
+        //     cell.downleft.y,
+        // )
+    }
+}
+
+function hachure(cell,step){
+    if(random()<0.5){
+        let x=cell.upleft.x
+        while(x<cell.upright.x){
+            line(x,cell.upleft.y,x,cell.downleft.y)
+            x+=step
+        }
+    }
+    else{
+        let y=cell.upleft.y
+        while(y<cell.downleft.y){
+            line(cell.upleft.x,y,cell.upright.x,y)
+            y+=step
+        }
     }
 }
 
