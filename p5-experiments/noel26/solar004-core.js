@@ -2,12 +2,12 @@ let resx,resy,grid,xoff,xinc,centrex,centrey,rayon
 
 function solar() {
     xoff=0.0
-    xinc=0.001
+    xinc=0.042
     centrex=w*0.5
     centrey=h*0.5
     rayon=actualwidth*0.4
-    resx=42
-    resy=Math.floor(random(31,39))
+    resx=47
+    resy=42//Math.floor(random(31,42))
     initgrid()
     drawgrid()
 }
@@ -16,7 +16,7 @@ function drawgrid(){
     let tile
     for(index in grid){
         tile=grid[index]
-        inCircle(tile)?chiharu(tile,5):chiharu(tile,4)
+        inCircle(tile)?chiharu(tile,5):chiharu(tile,5)
     }
 }
 
@@ -29,7 +29,7 @@ function chiharu(tile,res) {
     let stepx = tile.upright.x-tile.upleft.x
     let d=dist(tile.cx,tile.cy,centrex,centrey)
     let maxd=dist(leftmargin,topmargin,centrex,centrey)
-    ratio=map(d,0,maxd,-0.7,0.2)
+    ratio=map(d,0,maxd,-0.8,0.3)
     let pad = stepx * ratio
     let arete = stepx - 2 * pad
     let step = arete / res
@@ -37,7 +37,6 @@ function chiharu(tile,res) {
     anchors = []
     push()
     translate(tile.upleft.x+pad, tile.upleft.y+pad)
-    rotate(random(-7,7))
     random() < 0.5 ? horizon = true : horizon = false
     noise(xoff)<0.5? horizon = true : horizon = false; xoff+=xinc
     for (let i = 0; i < res; i++) {
@@ -63,7 +62,8 @@ function chiharu(tile,res) {
     }
     // shuffle the points. rate controls the amount of shuffling, pass multiple times to account for the small variations of noise
     let randanchors = anchors
-    let rate = Math.floor(random(3, 11)) * randanchors.length
+    // let rate = Math.floor(3+noise(xoff)*7) * randanchors.length
+    let rate = ratio*11 * randanchors.length
     for (var i = rate; i > 0; i--) {
         var j = Math.floor(noise(xoff) * (randanchors.length)); xoff += xinc
         var k = Math.floor(noise(xoff) * (randanchors.length)); xoff += xinc
@@ -72,7 +72,7 @@ function chiharu(tile,res) {
         randanchors[j] = temp;
     }
     // connect points with a single red line
-    stroke(0, 100, 100)
+    stroke(0, 0, 0)
     beginShape()
     for (let i = 0; i < anchors.length; i++) {
         vertex(randanchors[i].x, randanchors[i].y)
