@@ -416,7 +416,7 @@ function drawcard_vasarely() {
  * grid with randomly chosen resolution; central points of the cells are saved, shuffled and connected with a single continuous lines
  * @returns an array of random numbers generated to draw the piece
  */
-function drawcard_chiharu() {
+function chiharu() {
     let pad = cellside * 0.07
     let arete = cellside - 2 * pad
     let empreinte = []
