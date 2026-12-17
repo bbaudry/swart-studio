@@ -37,7 +37,9 @@ function chiharu(tile,res) {
     anchors = []
     push()
     translate(tile.upleft.x+pad, tile.upleft.y+pad)
+    rotate(random(-7,7))
     random() < 0.5 ? horizon = true : horizon = false
+    noise(xoff)<0.5? horizon = true : horizon = false; xoff+=xinc
     for (let i = 0; i < res; i++) {
         if (horizon) {
             y = i * step
