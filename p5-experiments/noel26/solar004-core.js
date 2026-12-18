@@ -9,7 +9,7 @@ inCircle(tile)?chiharu(tile,5):chiharu(tile, 5)
 padratio = map(d, 0, maxd, -0.7, 0.2) 
 rate = 3 
 
-this one was plotted with solar004b.svg
+this one was plotted with solar004b.svg; more dense than the previous because padratio has a more narrow target range
 xinc = 0.02 
 resx = 29
 resy = 29
@@ -20,12 +20,12 @@ rate = Math.floor(map(d, 0, maxd, 2,64))
 
 function solar() {
     xoff = 0.0
-    xinc = 0.042  //core
+    xinc = 0.08  //core
     centrex = w * 0.5
     centrey = h * 0.5
-    rayon = actualwidth * 0.3
-    resx = 47 //core
-    resy = 42 //core
+    rayon = actualwidth * 0.4
+    resx = 19 //core
+    resy = 19 //core
     initgrid()
     drawgrid()
 }
@@ -34,7 +34,7 @@ function drawgrid() {
     let tile
     for (index in grid) {
         tile = grid[index]
-        inCircle(tile)?chiharu(tile,5):chiharu(tile, 5) //core (density in or out of the circle)
+        inCircle(tile)?chiharu(tile,4):chiharu(tile, 7) //core (density in or out of the circle)
     }
 }
 
@@ -47,7 +47,8 @@ function chiharu(tile, resolution) {
     let side = tile.upright.x - tile.upleft.x
     let d = dist(tile.cx, tile.cy, centrex, centrey)
     let maxd = dist(leftmargin, topmargin, centrex, centrey)
-    let padratio = map(d, 0, maxd, -0.7, 0.2) //core (destination range for the mapping)
+    let padratio = map(d, 0, maxd, -0.35, 0.2) //core (destination range for the mapping)
+    resolution = Math.floor(map(d, 0, maxd, 4, 10))
     let pad = side * padratio
     let actualside = side - 2 * pad
     let step = actualside / resolution
@@ -80,9 +81,8 @@ function chiharu(tile, resolution) {
     }
     // shuffle the points. rate controls the amount of shuffling, pass multiple times to account for the small variations of noise
     let randanchors = anchors
-    let rate = 3//Math.floor(3+noise(xoff)*7) * randanchors.length
-    // let rate = ratio*11 * randanchors.length
-    //rate = Math.floor(map(d, 0, maxd, 2,64)) //core (strategy to compute the rate)
+    let rate = 7//Math.floor(3+noise(xoff)*7) * randanchors.length
+    rate = Math.floor(map(d, 0, maxd, 2,17)) //core (strategy to compute the rate)
     
     let rateoff=random(100)
     let rateoffinc=0.042
