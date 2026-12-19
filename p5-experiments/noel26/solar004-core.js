@@ -24,8 +24,8 @@ function solar() {
     centrex = w * 0.5
     centrey = h * 0.5
     rayon = actualwidth * 0.4
-    resx = 19 //core
-    resy = 19 //core
+    resx = 21 //core
+    resy = 21 //core
     initgrid()
     drawgrid()
 }
@@ -39,24 +39,21 @@ function drawgrid() {
 }
 
 /** 
- * random red threads in the card. tribute to chiharu shiota
- * grid with randomly chosen resolution; central points of the cells are saved, shuffled and connected with a single continuous lines
- * @returns an array of random numbers generated to draw the piece
+ * draw inside the tile; padding depends on distance of tile's center to center of the piece; assume tile and piece are square
+ * grid in the tile; central points of the grid's cells are saved, shuffled and connected with a single continuous line
  */
 function chiharu(tile, resolution) {
     let side = tile.upright.x - tile.upleft.x
     let d = dist(tile.cx, tile.cy, centrex, centrey)
     let maxd = dist(leftmargin, topmargin, centrex, centrey)
-    let padratio = map(d, 0, maxd, -0.35, 0.2) //core (destination range for the mapping)
-    resolution = Math.floor(map(d, 0, maxd, 4, 10))
+    let padratio = map(d, 0, maxd, -0.35, 0.4) //core (padding depends on distance of tile to center of the piece)
     let pad = side * padratio
     let actualside = side - 2 * pad
+    resolution = Math.floor(map(d, 0, maxd, 4, 10)) // one the variants modifies the resolution wrt to center of piece
     let step = actualside / resolution
     let x, y, cx, cy, anchors, horizon
+    // initialize the grid of points; vertical or horizontal
     anchors = []
-    push()
-    translate(tile.upleft.x + pad, tile.upleft.y + pad)
-    random() < 0.5 ? horizon = true : horizon = false
     noise(xoff) < 0.5 ? horizon = true : horizon = false; xoff += xinc
     for (let i = 0; i < resolution; i++) {
         if (horizon) {
@@ -80,10 +77,12 @@ function chiharu(tile, resolution) {
         }
     }
     // shuffle the points. rate controls the amount of shuffling, pass multiple times to account for the small variations of noise
+    // different variations: fixed rate; random rate; rate depends on distance to center of the piece
+    let rate 
+    // rate = 7
+    // rate = Math.floor(3+noise(xoff)*7) * anchors.length
+    rate = Math.floor(map(d, 0, maxd, 1,17)) //core (strategy to compute the rate)
     let randanchors = anchors
-    let rate = 7//Math.floor(3+noise(xoff)*7) * randanchors.length
-    rate = Math.floor(map(d, 0, maxd, 2,17)) //core (strategy to compute the rate)
-    
     let rateoff=random(100)
     let rateoffinc=0.042
     for (var i = rate; i > 0; i--) {
@@ -93,7 +92,9 @@ function chiharu(tile, resolution) {
         randanchors[k] = randanchors[j];
         randanchors[j] = temp;
     }
-    // connect points with a single red line
+    // draw: connect points with a single
+    push()
+    translate(tile.upleft.x + pad, tile.upleft.y + pad)
     stroke(0, 0, 0)
     beginShape()
     for (let i = 0; i < anchors.length; i++) {
